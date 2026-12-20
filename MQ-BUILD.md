@@ -61,3 +61,19 @@ For upstream updates, fetch `godotengine/godot` and `Zylann/godot_voxel`
 directly. Publish any required Voxel commit on the MelvinsQuest Voxel
 fork before committing the updated gitlink here. Keep the game branch
 on its tested engine and SDK line until its consumers are upgraded together.
+
+## Check local planetary navigation
+
+Run `./bin/godot.windows.editor.double.x86_64.mono.console.exe --headless --script misc/scripts/test_mq_planet_navigation.gd`
+from the checkout. The check covers the native path query at Earth radius,
+blocked cells, diagonal corners, grade, step limits and the Voxel export bindings.
+
+`MQPlanetNavigation.find_path(positions, width, start, goal, center, max_slope_degrees, max_step)`
+takes a rectangular, row-major grid of surface contacts in metres in the same
+frame as the planet center. Sample the current terrain and mark unavailable or
+obstructed positions with `Vector3.INF`. The query returns cell indices from
+start through goal, or an empty array when blocked or invalid. Each edge
+must meet both the slope and radial height limits. Both orthogonal ways
+around a corner must be clear for diagonal motion. The caller owns agent
+clearance, invalidation after terrain changes and actual movement. This
+local patch represents one surface per cell.

@@ -31,6 +31,7 @@
 #include "register_types.h"
 
 #include "3d/godot_navigation_server_3d.h"
+#include "3d/mq_planet_navigation.h"
 
 #ifndef DISABLE_DEPRECATED
 #include "3d/navigation_mesh_generator.h"
@@ -60,6 +61,7 @@ void initialize_navigation_3d_module(ModuleInitializationLevel p_level) {
 	if (p_level == MODULE_INITIALIZATION_LEVEL_SERVERS) {
 		NavigationServer3DManager::get_singleton()->register_server("GodotNavigation3D", callable_mp_static(_createGodotNavigation3DCallback));
 		NavigationServer3DManager::get_singleton()->set_default_server("GodotNavigation3D");
+		GDREGISTER_CLASS(MQPlanetNavigation);
 
 #ifndef DISABLE_DEPRECATED
 		_nav_mesh_generator = memnew(NavigationMeshGenerator);
