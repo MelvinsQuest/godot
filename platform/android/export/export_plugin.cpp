@@ -4353,6 +4353,13 @@ void EditorExportPlatformAndroid::initialize() {
 	}
 }
 
+void EditorExportPlatformAndroid::cleanup() {
+#ifndef ANDROID_ENABLED
+	// The poll thread reads EditorSettings on exit. Join it while the editor still owns its settings.
+	_stop_check_for_changes_poll_thread();
+#endif
+}
+
 EditorExportPlatformAndroid::~EditorExportPlatformAndroid() {
 #ifndef ANDROID_ENABLED
 	_stop_check_for_changes_poll_thread();

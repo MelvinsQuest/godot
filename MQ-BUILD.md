@@ -8,6 +8,10 @@ The Voxel fork's `mq/export-bindings` branch retains the C# export fix on
 top of Zylann's 5c13111d. The fix keeps instance library and graph method
 bindings available in the templates as well as the editor.
 
+For repeated headless imports this branch includes Godot's script documentation
+shutdown fix (d245eabd1c) and stops Android device polling during export platform
+cleanup, before the editor settings disappear.
+
 ## Recreate the checkout
 
 ```powershell
